@@ -1,0 +1,398 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --road: #2f2f2f;
+  --lane: #d1d5db;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --text: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #1d4ed8, var(--bg));
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.page {
+  width: min(460px, 100%);
+  background: color-mix(in srgb, var(--panel), #000 8%);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.topbar h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.topbar p {
+  margin: 0 0 14px;
+  opacity: 0.9;
+}
+
+.menu-panel {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.92));
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.menu-panel h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.menu-panel p {
+  margin: 6px 0 10px;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.menu-row label {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.mode-select {
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-weight: 700;
+}
+
+.menu-stats {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.menu-stats div {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-stats span {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.menu-stats strong {
+  font-size: 1rem;
+}
+
+.menu-start {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.hud {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+
+.hud.compact {
+  opacity: 0.93;
+}
+
+.score-box {
+  background: #0b1222;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  min-width: 82px;
+}
+
+.score-box span {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.score-box strong {
+  font-size: 1.05rem;
+}
+
+.button {
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #052e16;
+  font-weight: 700;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button:hover {
+  filter: brightness(0.95);
+}
+
+.button.secondary {
+  background: #93c5fd;
+  color: #0c4a6e;
+}
+
+.game-wrap {
+  background:
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.22), rgba(15, 23, 42, 0.5)),
+    #0b1222;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.road {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  max-height: 70vh;
+  background:
+    linear-gradient(to right, #1f2937 0%, #2f2f2f 12%, #3a3a3a 50%, #2f2f2f 88%, #1f2937 100%);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+.road::before,
+.road::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.road::before {
+  background:
+    linear-gradient(to right, rgba(120, 113, 108, 0.65) 0 7%, transparent 7% 93%, rgba(120, 113, 108, 0.65) 93% 100%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08), transparent 25%, transparent 75%, rgba(255, 255, 255, 0.08));
+}
+
+.road::after {
+  inset: auto 0 0 0;
+  height: 42%;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(34, 197, 94, 0.45) 0 20%, transparent 21%),
+    radial-gradient(circle at 80% 15%, rgba(34, 197, 94, 0.45) 0 18%, transparent 19%),
+    linear-gradient(to top, rgba(2, 132, 199, 0.12), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+
+.lane-markings {
+  position: absolute;
+  inset: 0 7%;
+  pointer-events: none;
+  animation: road-scroll 500ms linear infinite;
+}
+
+.lane-markings::before,
+.lane-markings::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 22px,
+    var(--lane) 22px,
+    var(--lane) 46px
+  );
+  opacity: 0.7;
+}
+
+.lane-markings::before {
+  left: 33.3%;
+  transform: translateX(-50%);
+}
+
+.lane-markings::after {
+  left: 66.6%;
+  transform: translateX(-50%);
+}
+
+.car {
+  position: absolute;
+  width: 56px;
+  height: 92px;
+  border-radius: 16px;
+  transition: left 130ms ease-out, transform 130ms ease-out;
+  overflow: hidden;
+}
+
+.car::before,
+.car::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.player-car {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.32), transparent 25%),
+    linear-gradient(160deg, #38bdf8 0%, #0284c7 55%, #075985 100%);
+  border: 2px solid #dbeafe;
+  box-shadow:
+    0 9px 18px rgba(3, 105, 161, 0.55),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  animation: player-bob 650ms ease-in-out infinite;
+}
+
+.enemy-car {
+  top: -100px;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent 24%),
+    linear-gradient(160deg, #f87171 0%, #dc2626 60%, #7f1d1d 100%);
+  border: 2px solid #fecaca;
+  box-shadow:
+    0 9px 16px rgba(127, 29, 29, 0.55),
+    inset 0 2px 0 rgba(255, 255, 255, 0.22);
+}
+
+.car::before {
+  top: 13px;
+  width: 64%;
+  height: 24px;
+  border-radius: 8px;
+  background: linear-gradient(to bottom, #93c5fd, #1e3a8a);
+  border: 1px solid rgba(219, 234, 254, 0.75);
+  box-shadow: 0 2px 3px rgba(15, 23, 42, 0.4);
+}
+
+.car::after {
+  bottom: 11px;
+  width: 80%;
+  height: 8px;
+  border-radius: 99px;
+  background:
+    radial-gradient(circle at 12% 50%, #111827 0 38%, transparent 39%),
+    radial-gradient(circle at 88% 50%, #111827 0 38%, transparent 39%),
+    linear-gradient(to right, #9ca3af 0 10%, transparent 10% 90%, #9ca3af 90% 100%);
+}
+
+.player-car.turning-left {
+  transform: translateX(-50%) rotate(-8deg);
+}
+
+.player-car.turning-right {
+  transform: translateX(-50%) rotate(8deg);
+}
+
+.controls-help {
+  margin-top: 14px;
+  font-size: 0.95rem;
+}
+
+.controls-help p {
+  margin: 8px 0;
+}
+
+.touch-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.message {
+  margin: 14px 0 2px;
+  min-height: 24px;
+  color: #fde68a;
+}
+
+.message.game-over {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.message.warning {
+  color: #fca5a5;
+}
+
+.road.hit {
+  animation: hit-shake 260ms ease-in-out;
+}
+
+.road.paused .lane-markings {
+  animation-play-state: paused;
+}
+
+.road.paused .player-car {
+  animation-play-state: paused;
+}
+
+.road.paused::after {
+  animation-play-state: paused;
+}
+
+@keyframes road-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(46px);
+  }
+}
+
+@keyframes player-bob {
+  0%,
+  100% {
+    margin-bottom: 0;
+  }
+  50% {
+    margin-bottom: 2px;
+  }
+}
+
+@keyframes hit-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}

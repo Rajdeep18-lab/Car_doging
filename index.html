@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Dodging Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <h1>Car Dodging Game</h1>
+      <p>Avoid incoming traffic and survive as long as you can.</p>
+    </header>
+
+    <section id="menuPanel" class="menu-panel">
+      <h2 id="menuTitle">Ready to Drive?</h2>
+      <p id="menuSubtitle">Select a mode and start your run.</p>
+      <div class="menu-row">
+        <label for="modeSelect">Mode</label>
+        <select id="modeSelect" class="mode-select">
+          <option value="normal">Normal</option>
+          <option value="hard">Hard</option>
+          <option value="pro">Pro</option>
+        </select>
+      </div>
+      <div class="menu-stats">
+        <div><span>Best</span><strong id="menuHighScore">0</strong></div>
+        <div><span>Last Run</span><strong id="lastScore">0</strong></div>
+      </div>
+      <button id="menuStartButton" class="button menu-start">Start Run</button>
+    </section>
+
+    <section class="hud">
+      <div class="score-box">
+        <span>Score</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="score-box">
+        <span>High Score</span>
+        <strong id="highScore">0</strong>
+      </div>
+      <div class="score-box">
+        <span>Level</span>
+        <strong id="level">1</strong>
+      </div>
+      <div class="score-box">
+        <span>Lives</span>
+        <strong id="lives">3</strong>
+      </div>
+      <div class="score-box">
+        <span>Nitro</span>
+        <strong id="nitro">100%</strong>
+      </div>
+      <button id="startButton" class="button">Restart</button>
+      <button id="pauseButton" class="button secondary">Pause</button>
+    </section>
+
+    <section class="game-wrap">
+      <div id="road" class="road" aria-label="Game road">
+        <div id="playerCar" class="car player-car"></div>
+        <div class="lane-markings" id="laneMarkings"></div>
+      </div>
+    </section>
+
+    <section class="controls-help">
+      <p><strong>Desktop:</strong> Use Left/Right arrow keys or A/D keys, press Space to pause/resume.</p>
+      <p><strong>Mobile:</strong> Use on-screen buttons below.</p>
+      <div class="touch-controls">
+        <button id="leftButton" class="button secondary">Left</button>
+        <button id="rightButton" class="button secondary">Right</button>
+        <button id="boostButton" class="button">Boost</button>
+      </div>
+    </section>
+
+    <p id="message" class="message">Press Start Game to play.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
